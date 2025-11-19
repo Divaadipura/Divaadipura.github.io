@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModalSearch - Temukan Produk Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Modal<span>Search</span> 🔍</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Cari Produk Digital dengan <br><span>Kecerdasan Google</span></h1>
+        <p class="subtitle">Mesin pencari khusus yang dikurasi untuk menemukan software, ebook, template, dan aset digital dari sumber terpercaya.</p>
+
+        <div class="search-card">
+            <!-- Form Pencarian -->
+            <form id="searchForm" onsubmit="handleSearch(event)">
+                <div class="search-wrapper">
+                    <div class="input-group">
+                        <input type="text" id="queryInput" placeholder="Apa yang Anda cari? (mis: Landing Page Template)..." required>
+                    </div>
+                    
+                    <!-- Filter Platform -->
+                    <select id="platformFilter">
+                        <option value="all">🌐 Semua Sumber</option>
+                        <option value="site:producthunt.com">🐱 Product Hunt</option>
+                        <option value="site:gumroad.com">🛍️ Gumroad</option>
+                        <option value="site:appsumo.com">🌮 AppSumo</option>
+                        <option value="site:etsy.com digital">🎨 Etsy Digital</option>
+                        <option value="site:notion.so OR site:notion.site">📝 Notion Templates</option>
+                        <option value="site:canva.com">🎨 Canva Templates</option>
+                        <option value="filetype:pdf">📄 E-book (PDF)</option>
+                    </select>
+
+                    <button type="submit" class="btn-search">
+                        Cari
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Tag Cepat -->
+            <div class="quick-tags">
+                <span class="tag" onclick="quickSearch('SaaS for Marketing')">SaaS Marketing</span>
+                <span class="tag" onclick="quickSearch('Finance Excel Template')">Excel Template</span>
+                <span class="tag" onclick="quickSearch('Procreate Brushes')">Procreate Brushes</span>
+                <span class="tag" onclick="quickSearch('UI Kit Mobile App')">UI Kit</span>
+                <span class="tag" onclick="quickSearch('Python Script Automation')">Python Script</span>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-icon">🚀</span>
+                <div class="info-title">Terfokus</div>
+                <div class="info-desc">Menyaring hasil pencarian umum dan langsung menuju ke marketplace produk digital terbaik.</div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🎯</span>
+                <div class="info-title">Akurasi Google</div>
+                <div class="info-desc">Menggunakan operator pencarian canggih Google untuk hasil yang sangat relevan.</div>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">⚡</span>
+                <div class="info-title">Cepat & Ringan</div>
+                <div class="info-desc">Tanpa loading berat. Langsung menghubungkan Anda dengan kreator dan produk.</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ModalSearch. Powered by <a href="https://www.google.com/advanced_search" target="_blank">Google Search Engine</a>.</p>
+    </footer>
+
+    <script>
+        function handleSearch(event) {
+            event.preventDefault(); // Mencegah form submit biasa
+            
+            const query = document.getElementById('queryInput').value.trim();
+            const filter = document.getElementById('platformFilter').value;
+            
+            if (!query) return;
+
+            let finalQuery = query;
+
+            // Logika penggabungan filter
+            if (filter !== 'all') {
+                // Menambahkan operator site: atau filetype: ke pencarian
+                finalQuery = `${query} ${filter}`;
+            } else {
+                // Jika "Semua", kita tambahkan kata kunci umum agar tetap relevan dengan produk digital
+                finalQuery = `${query} ("digital product" OR "software" OR "template" OR "course")`;
+            }
+
+            // Redirect ke Google
+            // encodeURIComponent memastikan karakter spasi dan simbol aman untuk URL
+            const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(finalQuery)}`;
+            
+            // Membuka di tab baru
+            window.open(googleUrl, '_blank');
+        }
+
+        // Fungsi untuk tag cepat
+        function quickSearch(text) {
+            document.getElementById('queryInput').value = text;
+            // Opsional: langsung cari atau biarkan user menekan tombol
+            // document.getElementById('searchForm').requestSubmit(); 
+        }
+    </script>
+
+</body>
+</html>
